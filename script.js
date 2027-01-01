@@ -1,14 +1,15 @@
 const products = [
-  { name: "Wireless Headphones", price: 49.99, image: "Image" },
-  { name: "Smart Watch", price: 89.99, image: "Image" },
-  { name: "Bluetooth Speaker", price: 34.99, image: "Image" },
-  { name: "Running Shoes", price: 59.99, image: "Image" },
-  { name: "Coffee Maker", price: 44.99, image: "Image" },
-  { name: "Travel Backpack", price: 39.99, image: "Image" }
+  { name: "Wireless Headphones", price: 49.99, category: "Electronics", image: "Image" },
+  { name: "Smart Watch", price: 89.99, category: "Electronics", image: "Image" },
+  { name: "Bluetooth Speaker", price: 34.99, category: "Electronics", image: "Image" },
+  { name: "Running Shoes", price: 59.99, category: "Fashion", image: "Image" },
+  { name: "Coffee Maker", price: 44.99, category: "Home", image: "Image" },
+  { name: "Travel Backpack", price: 39.99, category: "Fashion", image: "Image" }
 ];
 
 const productGrid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
+const categoryButtons = document.querySelectorAll(".category-btn");
 const cartCountElement = document.getElementById("cart-count");
 const cartBtn = document.getElementById("cart-btn");
 const cartPanel = document.getElementById("cart-panel");
@@ -17,6 +18,7 @@ const cartItemsContainer = document.getElementById("cart-items");
 const cartTotalElement = document.getElementById("cart-total");
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
+let selectedCategory = "All";
 
 function updateCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
@@ -91,6 +93,10 @@ function renderProducts(list) {
     name.className = "product-name";
     name.textContent = product.name;
 
+    const category = document.createElement("p");
+    category.className = "product-category";
+    category.textContent = product.category;
+
     const price = document.createElement("p");
     price.className = "product-price";
     price.textContent = "$" + product.price.toFixed(2);
@@ -105,6 +111,7 @@ function renderProducts(list) {
 
     card.appendChild(image);
     card.appendChild(name);
+    card.appendChild(category);
     card.appendChild(price);
     card.appendChild(button);
 
@@ -123,10 +130,26 @@ closeCartBtn.addEventListener("click", function () {
   cartPanel.classList.remove("open");
 });
 
-searchInput.addEventListener("input", function () {
+function applyFilters() {
   const query = searchInput.value.toLowerCase();
   const filtered = products.filter(function (product) {
-    return product.name.toLowerCase().includes(query);
+    const matchesCategory =
+      selectedCategory === "All" || product.category === selectedCategory;
+    const matchesSearch = product.name.toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
   });
   renderProducts(filtered);
+}
+
+searchInput.addEventListener("input", applyFilters);
+
+categoryButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    categoryButtons.forEach(function (btn) {
+      btn.classList.remove("active");
+    });
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    applyFilters();
+  });
 });
