@@ -83,6 +83,18 @@ const relatedSection = document.getElementById("related-section");
 const relatedList = document.getElementById("related-list");
 const backToTopBtn = document.getElementById("back-to-top-btn");
 const darkModeBtn = document.getElementById("dark-mode-btn");
+const toast = document.getElementById("toast");
+
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toast.classList.remove("show");
+  }, 2000);
+}
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
@@ -161,6 +173,7 @@ function addToCart(product) {
   }
 
   updateCart();
+  showToast(product.name + " added to cart.");
 }
 
 function updateCart() {
