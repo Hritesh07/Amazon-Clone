@@ -201,6 +201,20 @@ body {
   cursor: pointer;
 }
 
+.reset-filters-btn {
+  padding: 8px 14px;
+  border: 1px solid #d5dbdb;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.reset-filters-btn:hover {
+  background-color: #f0f2f2;
+}
+
 .category-btn {
   padding: 8px 16px;
   border: 1px solid #d5dbdb;
@@ -767,6 +781,7 @@ body.dark-mode .modal-image {
 body.dark-mode .category-btn,
 body.dark-mode .wishlist-filter-btn,
 body.dark-mode .sort-select,
+body.dark-mode .reset-filters-btn,
 body.dark-mode .qty-btn,
 body.dark-mode #close-cart-btn,
 body.dark-mode #close-modal-btn,

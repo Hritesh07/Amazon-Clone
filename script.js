@@ -59,6 +59,7 @@ const recentlyViewedGrid = document.getElementById("recently-viewed-grid");
 const searchInput = document.getElementById("search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const sortSelect = document.getElementById("sort-select");
+const resetFiltersBtn = document.getElementById("reset-filters-btn");
 const wishlistFilterBtn = document.getElementById("wishlist-filter-btn");
 const wishlistCountElement = document.getElementById("wishlist-count");
 const cartCountElement = document.getElementById("cart-count");
@@ -554,6 +555,18 @@ function applyFilters() {
 
 searchInput.addEventListener("input", applyFilters);
 sortSelect.addEventListener("change", applyFilters);
+
+resetFiltersBtn.addEventListener("click", function () {
+  searchInput.value = "";
+  selectedCategory = "All";
+  sortSelect.value = "default";
+
+  categoryButtons.forEach(function (btn) {
+    btn.classList.toggle("active", btn.dataset.category === "All");
+  });
+
+  applyFilters();
+});
 
 wishlistFilterBtn.addEventListener("click", function () {
   showWishlistOnly = !showWishlistOnly;
