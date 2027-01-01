@@ -63,6 +63,7 @@ const productGrid = document.getElementById("product-grid");
 const recentlyViewedSection = document.getElementById("recently-viewed-section");
 const recentlyViewedGrid = document.getElementById("recently-viewed-grid");
 const searchInput = document.getElementById("search-input");
+const searchBtn = document.getElementById("search-btn");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const sortSelect = document.getElementById("sort-select");
 const resetFiltersBtn = document.getElementById("reset-filters-btn");
@@ -606,6 +607,7 @@ function applyFilters() {
 }
 
 searchInput.addEventListener("input", applyFilters);
+searchBtn.addEventListener("click", applyFilters);
 sortSelect.addEventListener("change", applyFilters);
 
 resetFiltersBtn.addEventListener("click", function () {
