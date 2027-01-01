@@ -576,6 +576,30 @@ body {
   font-size: 14px;
 }
 
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: #565959;
+}
+
+.empty-state strong {
+  display: block;
+  font-size: 17px;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
 body.dark-mode {
   background-color: #121212;
   color: #f0f0f0;
@@ -592,13 +616,19 @@ body.dark-mode .modal-content h2 {
 
 body.dark-mode .product-category,
 body.dark-mode .modal-category,
-body.dark-mode .modal-description {
+body.dark-mode .modal-description,
+body.dark-mode .empty-state {
   color: #bbbbbb;
+}
+
+body.dark-mode .empty-state strong {
+  color: #f0f0f0;
 }
 
 body.dark-mode .product-card,
 body.dark-mode .cart-panel,
-body.dark-mode .modal-content {
+body.dark-mode .modal-content,
+body.dark-mode .no-results {
   background-color: #1e1e1e;
 }
 

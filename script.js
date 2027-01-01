@@ -131,9 +131,18 @@ function updateCart() {
   cartItemsContainer.innerHTML = "";
 
   if (cart.length === 0) {
-    const emptyMessage = document.createElement("p");
-    emptyMessage.textContent = "Your cart is empty.";
-    cartItemsContainer.appendChild(emptyMessage);
+    const emptyBox = document.createElement("div");
+    emptyBox.className = "empty-state";
+
+    const title = document.createElement("strong");
+    title.textContent = "Your cart is feeling a little light!";
+
+    const text = document.createElement("p");
+    text.textContent = "Add some items from the store to get started.";
+
+    emptyBox.appendChild(title);
+    emptyBox.appendChild(text);
+    cartItemsContainer.appendChild(emptyBox);
     cartTotalElement.textContent = "0.00";
     checkoutBtn.disabled = true;
     return;
@@ -227,9 +236,18 @@ function renderProducts(list) {
   productGrid.innerHTML = "";
 
   if (list.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "No products found.";
-    productGrid.appendChild(message);
+    const emptyBox = document.createElement("div");
+    emptyBox.className = "empty-state no-results";
+
+    const title = document.createElement("strong");
+    title.textContent = "No products matched your search.";
+
+    const text = document.createElement("p");
+    text.textContent = "Try a different keyword or clear your filters.";
+
+    emptyBox.appendChild(title);
+    emptyBox.appendChild(text);
+    productGrid.appendChild(emptyBox);
     return;
   }
 
