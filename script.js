@@ -9,6 +9,9 @@ const products = [
 
 const productGrid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
+const cartCountElement = document.getElementById("cart-count");
+
+let cartCount = 0;
 
 function renderProducts(list) {
   productGrid.innerHTML = "";
@@ -36,9 +39,18 @@ function renderProducts(list) {
     price.className = "product-price";
     price.textContent = "$" + product.price.toFixed(2);
 
+    const button = document.createElement("button");
+    button.className = "add-to-cart-btn";
+    button.textContent = "Add to Cart";
+    button.addEventListener("click", function () {
+      cartCount++;
+      cartCountElement.textContent = cartCount;
+    });
+
     card.appendChild(image);
     card.appendChild(name);
     card.appendChild(price);
+    card.appendChild(button);
 
     productGrid.appendChild(card);
   });

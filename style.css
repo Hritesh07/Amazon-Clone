@@ -146,4 +146,21 @@ body {
   font-size: 17px;
   font-weight: bold;
   color: #b12704;
+  margin-bottom: 12px;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  background-color: #ffd814;
+  color: #111111;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #f7ca00;
 }
