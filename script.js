@@ -10,6 +10,7 @@ const products = [
 const productGrid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
+const sortSelect = document.getElementById("sort-select");
 const cartCountElement = document.getElementById("cart-count");
 const cartBtn = document.getElementById("cart-btn");
 const cartPanel = document.getElementById("cart-panel");
@@ -138,10 +139,22 @@ function applyFilters() {
     const matchesSearch = product.name.toLowerCase().includes(query);
     return matchesCategory && matchesSearch;
   });
+
+  if (sortSelect.value === "low-to-high") {
+    filtered.sort(function (a, b) {
+      return a.price - b.price;
+    });
+  } else if (sortSelect.value === "high-to-low") {
+    filtered.sort(function (a, b) {
+      return b.price - a.price;
+    });
+  }
+
   renderProducts(filtered);
 }
 
 searchInput.addEventListener("input", applyFilters);
+sortSelect.addEventListener("change", applyFilters);
 
 categoryButtons.forEach(function (button) {
   button.addEventListener("click", function () {
