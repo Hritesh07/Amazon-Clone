@@ -8,10 +8,11 @@
 </head>
 <body>
   <nav class="navbar">
-    <a href="#" class="logo">Shop<span>Easy</span></a>
+    <a href="#" class="logo" id="logo-link">Shop<span>Easy</span></a>
 
     <div class="search-bar">
-      <input type="text" id="search-input" placeholder="Search ShopEasy" aria-label="Search products">
+      <input type="text" id="search-input" placeholder="Search products or categories" aria-label="Search products or categories">
+      <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search">Clear</button>
       <button type="button" id="search-btn">Search</button>
     </div>
 
@@ -25,8 +26,8 @@
 
   <section class="banner">
     <div class="banner-content">
-      <h1>Welcome to ShopEasy</h1>
-      <p>Great deals on everyday essentials, all in one place.</p>
+      <h1>ShopEasy</h1>
+      <p>Everyday essentials. Thoughtfully selected.</p>
     </div>
   </section>
 
@@ -35,7 +36,7 @@
     <div class="product-grid" id="deals-grid"></div>
   </section>
 
-  <main class="products-section">
+  <main class="products-section" id="products-section">
     <h2>Featured Products</h2>
     <div class="controls">
       <div class="category-filters">
@@ -46,11 +47,11 @@
       </div>
 
       <div class="right-controls">
-        <button type="button" id="wishlist-filter-btn" class="wishlist-filter-btn">
+        <button type="button" id="wishlist-filter-btn" class="wishlist-filter-btn" aria-pressed="false">
           Wishlist (<span id="wishlist-count">0</span>)
         </button>
 
-        <select id="sort-select" class="sort-select">
+        <select id="sort-select" class="sort-select" aria-label="Sort products by price">
           <option value="default">Sort: Default</option>
           <option value="low-to-high">Price: Low to High</option>
           <option value="high-to-low">Price: High to Low</option>
@@ -69,7 +70,7 @@
 
   <footer class="footer">
     <button type="button" id="back-to-top-btn">Back to top</button>
-    <p class="footer-note">ShopEasy is a beginner practice project built with HTML, CSS, and JavaScript.</p>
+    <p class="footer-note">ShopEasy is a beginner practice project built with HTML, CSS, and JavaScript. Not affiliated with Amazon.</p>
   </footer>
 
   <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart">
@@ -88,11 +89,13 @@
   <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
     <div class="modal-content">
       <button type="button" id="close-modal-btn">Close</button>
-      <div class="modal-image" id="modal-image" role="img"></div>
+      <img class="modal-image" id="modal-image" src="images/wireless-headphones.svg" alt="Product image">
       <h2 id="modal-name"></h2>
       <p class="modal-category" id="modal-category"></p>
+      <p class="modal-rating" id="modal-rating"></p>
       <p class="modal-price" id="modal-price"></p>
       <p class="modal-description" id="modal-description"></p>
+      <button type="button" id="modal-add-to-cart-btn" class="add-to-cart-btn modal-add-btn">Add to Cart</button>
       <div class="related-section" id="related-section">
         <h3>Related products</h3>
         <div class="related-list" id="related-list"></div>
@@ -104,6 +107,7 @@
     <div class="modal-content">
       <button type="button" id="close-order-btn">Close</button>
       <h2 id="order-modal-title">Demo order placed</h2>
+      <p class="order-note">This is a practice checkout. No payment or personal details were collected.</p>
       <div class="order-summary" id="order-summary"></div>
       <p class="order-total">
         Total: $<span id="order-total">0.00</span>
@@ -111,7 +115,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
