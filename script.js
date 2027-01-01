@@ -16,9 +16,10 @@ const closeCartBtn = document.getElementById("close-cart-btn");
 const cartItemsContainer = document.getElementById("cart-items");
 const cartTotalElement = document.getElementById("cart-total");
 
-const cart = [];
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 function updateCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
   cartCountElement.textContent = cart.length;
   cartItemsContainer.innerHTML = "";
 
