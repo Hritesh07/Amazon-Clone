@@ -6,6 +6,7 @@ const products = [
     category: "Electronics",
     rating: 4.6,
     image: "Image",
+    imageAlt: "Placeholder image for Wireless Headphones",
     description: "Comfortable over-ear headphones with clear sound and long battery life."
   },
   {
@@ -14,6 +15,7 @@ const products = [
     category: "Electronics",
     rating: 4.3,
     image: "Image",
+    imageAlt: "Placeholder image for Smart Watch",
     description: "Track your steps, heart rate, and notifications right from your wrist."
   },
   {
@@ -23,6 +25,7 @@ const products = [
     category: "Electronics",
     rating: 4.8,
     image: "Image",
+    imageAlt: "Placeholder image for Bluetooth Speaker",
     description: "Portable wireless speaker with rich audio for indoor or outdoor use."
   },
   {
@@ -31,6 +34,7 @@ const products = [
     category: "Fashion",
     rating: 4.4,
     image: "Image",
+    imageAlt: "Placeholder image for Running Shoes",
     description: "Lightweight, cushioned sneakers built for everyday comfort and running."
   },
   {
@@ -39,6 +43,7 @@ const products = [
     category: "Home",
     rating: 4.2,
     image: "Image",
+    imageAlt: "Placeholder image for Coffee Maker",
     description: "Simple drip coffee maker that brews a fresh pot in just minutes."
   },
   {
@@ -48,6 +53,7 @@ const products = [
     category: "Fashion",
     rating: 4.7,
     image: "Image",
+    imageAlt: "Placeholder image for Travel Backpack",
     description: "Spacious everyday backpack with padded straps and multiple pockets."
   }
 ];
@@ -241,8 +247,10 @@ function updateCart() {
     qtyControls.className = "qty-controls";
 
     const minusBtn = document.createElement("button");
+    minusBtn.type = "button";
     minusBtn.className = "qty-btn";
     minusBtn.textContent = "-";
+    minusBtn.setAttribute("aria-label", "Decrease quantity of " + item.name);
     minusBtn.addEventListener("click", function () {
       if (qty > 1) {
         item.quantity = qty - 1;
@@ -257,8 +265,10 @@ function updateCart() {
     qtySpan.textContent = qty;
 
     const plusBtn = document.createElement("button");
+    plusBtn.type = "button";
     plusBtn.className = "qty-btn";
     plusBtn.textContent = "+";
+    plusBtn.setAttribute("aria-label", "Increase quantity of " + item.name);
     plusBtn.addEventListener("click", function () {
       item.quantity = qty + 1;
       updateCart();
@@ -269,8 +279,10 @@ function updateCart() {
     qtyControls.appendChild(plusBtn);
 
     const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
     removeBtn.className = "remove-btn";
     removeBtn.textContent = "Remove";
+    removeBtn.setAttribute("aria-label", "Remove " + item.name + " from cart");
     removeBtn.addEventListener("click", function () {
       cart.splice(index, 1);
       updateCart();
@@ -290,6 +302,7 @@ function updateCart() {
 
 function openProductModal(product) {
   modalImage.textContent = product.image;
+  modalImage.setAttribute("aria-label", product.imageAlt);
   modalName.textContent = product.name;
   modalCategory.textContent = "Category: " + product.category;
   modalPrice.textContent = "$" + product.price.toFixed(2);
@@ -328,7 +341,19 @@ function openProductModal(product) {
   }
 
   productModal.classList.add("open");
+  closeModalBtn.focus();
   addToRecentlyViewed(product.name);
+}
+
+function addKeyboardOpen(element, handler) {
+  element.tabIndex = 0;
+  element.setAttribute("role", "button");
+  element.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handler();
+    }
+  });
 }
 
 function createProductCard(product) {
@@ -340,6 +365,13 @@ function createProductCard(product) {
   heartBtn.type = "button";
   heartBtn.className = isSaved ? "heart-btn saved" : "heart-btn";
   heartBtn.textContent = isSaved ? "♥" : "♡";
+  heartBtn.setAttribute(
+    "aria-label",
+    isSaved
+      ? "Remove " + product.name + " from wishlist"
+      : "Save " + product.name + " to wishlist"
+  );
+  heartBtn.setAttribute("aria-pressed", isSaved ? "true" : "false");
   heartBtn.addEventListener("click", function () {
     toggleWishlist(product.name);
   });
@@ -347,7 +379,11 @@ function createProductCard(product) {
   const image = document.createElement("div");
   image.className = "product-image";
   image.textContent = product.image;
+  image.setAttribute("aria-label", product.imageAlt);
   image.addEventListener("click", function () {
+    openProductModal(product);
+  });
+  addKeyboardOpen(image, function () {
     openProductModal(product);
   });
 
@@ -355,6 +391,9 @@ function createProductCard(product) {
   name.className = "product-name";
   name.textContent = product.name;
   name.addEventListener("click", function () {
+    openProductModal(product);
+  });
+  addKeyboardOpen(name, function () {
     openProductModal(product);
   });
 
@@ -380,6 +419,7 @@ function createProductCard(product) {
   }
 
   const button = document.createElement("button");
+  button.type = "button";
   button.className = "add-to-cart-btn";
   button.textContent = "Add to Cart";
   button.addEventListener("click", function () {
@@ -440,6 +480,9 @@ updateWishlistUI();
 
 cartBtn.addEventListener("click", function () {
   cartPanel.classList.toggle("open");
+  if (cartPanel.classList.contains("open")) {
+    closeCartBtn.focus();
+  }
 });
 
 closeCartBtn.addEventListener("click", function () {
@@ -488,6 +531,7 @@ checkoutBtn.addEventListener("click", function () {
 
   cartPanel.classList.remove("open");
   orderModal.classList.add("open");
+  closeOrderBtn.focus();
 
   cart.length = 0;
   updateCart();
@@ -510,6 +554,14 @@ closeModalBtn.addEventListener("click", function () {
 productModal.addEventListener("click", function (event) {
   if (event.target === productModal) {
     productModal.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    productModal.classList.remove("open");
+    orderModal.classList.remove("open");
+    cartPanel.classList.remove("open");
   }
 });
 

@@ -17,9 +17,9 @@
 
     <div class="nav-actions">
       <button type="button" id="dark-mode-btn" class="dark-mode-btn">Dark Mode</button>
-      <div class="cart" id="cart-btn">
+      <button type="button" class="cart" id="cart-btn" aria-label="Open shopping cart">
         Cart <span id="cart-count">0</span>
-      </div>
+      </button>
     </div>
   </nav>
 
@@ -72,7 +72,7 @@
     <p class="footer-note">ShopEasy is a beginner practice project built with HTML, CSS, and JavaScript.</p>
   </footer>
 
-  <aside class="cart-panel" id="cart-panel">
+  <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart">
     <div class="cart-panel-header">
       <h2>Your Cart</h2>
       <button type="button" id="close-cart-btn">Close</button>
@@ -85,10 +85,10 @@
     <button type="button" id="clear-cart-btn" class="clear-cart-btn">Clear Cart</button>
   </aside>
 
-  <div class="modal" id="product-modal">
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
     <div class="modal-content">
       <button type="button" id="close-modal-btn">Close</button>
-      <div class="modal-image" id="modal-image"></div>
+      <div class="modal-image" id="modal-image" role="img"></div>
       <h2 id="modal-name"></h2>
       <p class="modal-category" id="modal-category"></p>
       <p class="modal-price" id="modal-price"></p>
@@ -100,10 +100,10 @@
     </div>
   </div>
 
-  <div class="modal" id="order-modal">
+  <div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
     <div class="modal-content">
       <button type="button" id="close-order-btn">Close</button>
-      <h2>Demo order placed</h2>
+      <h2 id="order-modal-title">Demo order placed</h2>
       <div class="order-summary" id="order-summary"></div>
       <p class="order-total">
         Total: $<span id="order-total">0.00</span>

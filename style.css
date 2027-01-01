@@ -83,6 +83,9 @@ body {
 }
 
 .cart {
+  border: none;
+  background-color: transparent;
+  color: #ffffff;
   font-size: 16px;
   font-weight: bold;
   white-space: nowrap;
@@ -734,6 +737,15 @@ body {
 
 .toast.show {
   opacity: 1;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.product-image:focus-visible,
+.product-name:focus-visible {
+  outline: 3px solid #febd69;
+  outline-offset: 2px;
 }
 
 body.dark-mode {
