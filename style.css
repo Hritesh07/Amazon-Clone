@@ -121,18 +121,29 @@ body {
 }
 
 .deals-section,
-.products-section {
+.products-section,
+.recently-viewed-section {
   max-width: 1200px;
   margin: 0 auto;
   padding: 32px 24px 0;
 }
 
-.products-section {
+.products-section,
+.recently-viewed-section {
   padding-bottom: 32px;
 }
 
+.recently-viewed-section {
+  display: none;
+}
+
+.recently-viewed-section.has-items {
+  display: block;
+}
+
 .deals-section h2,
-.products-section h2 {
+.products-section h2,
+.recently-viewed-section h2 {
   font-size: 24px;
   color: #111111;
   margin-bottom: 16px;
@@ -621,6 +632,7 @@ body.dark-mode {
 
 body.dark-mode .deals-section h2,
 body.dark-mode .products-section h2,
+body.dark-mode .recently-viewed-section h2,
 body.dark-mode .product-name,
 body.dark-mode .cart-panel-header h2,
 body.dark-mode .cart-item-info p,

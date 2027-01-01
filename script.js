@@ -54,6 +54,8 @@ const products = [
 
 const dealsGrid = document.getElementById("deals-grid");
 const productGrid = document.getElementById("product-grid");
+const recentlyViewedSection = document.getElementById("recently-viewed-section");
+const recentlyViewedGrid = document.getElementById("recently-viewed-grid");
 const searchInput = document.getElementById("search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const sortSelect = document.getElementById("sort-select");
@@ -82,6 +84,7 @@ const darkModeBtn = document.getElementById("dark-mode-btn");
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+const recentlyViewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
 let selectedCategory = "All";
 let showWishlistOnly = false;
 
@@ -99,7 +102,45 @@ function toggleWishlist(productName) {
   }
   updateWishlistUI();
   renderDeals();
+  renderRecentlyViewed();
   applyFilters();
+}
+
+function addToRecentlyViewed(productName) {
+  const existingIndex = recentlyViewed.indexOf(productName);
+  if (existingIndex !== -1) {
+    recentlyViewed.splice(existingIndex, 1);
+  }
+  recentlyViewed.unshift(productName);
+
+  if (recentlyViewed.length > 3) {
+    recentlyViewed.pop();
+  }
+
+  localStorage.setItem("recentlyViewed", JSON.stringify(recentlyViewed));
+  renderRecentlyViewed();
+}
+
+function renderRecentlyViewed() {
+  recentlyViewedGrid.innerHTML = "";
+
+  const viewedProducts = recentlyViewed
+    .map(function (name) {
+      return products.find(function (product) {
+        return product.name === name;
+      });
+    })
+    .filter(Boolean);
+
+  if (viewedProducts.length === 0) {
+    recentlyViewedSection.classList.remove("has-items");
+    return;
+  }
+
+  recentlyViewedSection.classList.add("has-items");
+  viewedProducts.forEach(function (product) {
+    recentlyViewedGrid.appendChild(createProductCard(product));
+  });
 }
 
 function addToCart(product) {
@@ -235,6 +276,7 @@ function openProductModal(product) {
   modalPrice.textContent = "$" + product.price.toFixed(2);
   modalDescription.textContent = product.description;
   productModal.classList.add("open");
+  addToRecentlyViewed(product.name);
 }
 
 function createProductCard(product) {
@@ -340,6 +382,7 @@ function renderProducts(list) {
 
 renderDeals();
 renderProducts(products);
+renderRecentlyViewed();
 updateCart();
 updateWishlistUI();
 
