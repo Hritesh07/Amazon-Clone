@@ -64,9 +64,37 @@ const modalDescription = document.getElementById("modal-description");
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 let selectedCategory = "All";
 
+function addToCart(product) {
+  const existingItem = cart.find(function (item) {
+    return item.name === product.name;
+  });
+
+  if (existingItem) {
+    existingItem.quantity = (existingItem.quantity || 1) + 1;
+  } else {
+    cart.push({
+      name: product.name,
+      price: product.price,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+}
+
 function updateCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
-  cartCountElement.textContent = cart.length;
+
+  let totalCount = 0;
+  let total = 0;
+
+  cart.forEach(function (item) {
+    const qty = item.quantity || 1;
+    totalCount += qty;
+    total += item.price * qty;
+  });
+
+  cartCountElement.textContent = totalCount;
   cartItemsContainer.innerHTML = "";
 
   if (cart.length === 0) {
@@ -77,10 +105,8 @@ function updateCart() {
     return;
   }
 
-  let total = 0;
-
   cart.forEach(function (item, index) {
-    total += item.price;
+    const qty = item.quantity || 1;
 
     const itemDiv = document.createElement("div");
     itemDiv.className = "cart-item";
@@ -93,10 +119,44 @@ function updateCart() {
 
     const itemPrice = document.createElement("p");
     itemPrice.className = "cart-item-price";
-    itemPrice.textContent = "$" + item.price.toFixed(2);
+    itemPrice.textContent = "$" + (item.price * qty).toFixed(2);
 
     infoDiv.appendChild(itemName);
     infoDiv.appendChild(itemPrice);
+
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "cart-item-actions";
+
+    const qtyControls = document.createElement("div");
+    qtyControls.className = "qty-controls";
+
+    const minusBtn = document.createElement("button");
+    minusBtn.className = "qty-btn";
+    minusBtn.textContent = "-";
+    minusBtn.addEventListener("click", function () {
+      if (qty > 1) {
+        item.quantity = qty - 1;
+      } else {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    });
+
+    const qtySpan = document.createElement("span");
+    qtySpan.className = "qty-value";
+    qtySpan.textContent = qty;
+
+    const plusBtn = document.createElement("button");
+    plusBtn.className = "qty-btn";
+    plusBtn.textContent = "+";
+    plusBtn.addEventListener("click", function () {
+      item.quantity = qty + 1;
+      updateCart();
+    });
+
+    qtyControls.appendChild(minusBtn);
+    qtyControls.appendChild(qtySpan);
+    qtyControls.appendChild(plusBtn);
 
     const removeBtn = document.createElement("button");
     removeBtn.className = "remove-btn";
@@ -106,8 +166,11 @@ function updateCart() {
       updateCart();
     });
 
+    actionsDiv.appendChild(qtyControls);
+    actionsDiv.appendChild(removeBtn);
+
     itemDiv.appendChild(infoDiv);
-    itemDiv.appendChild(removeBtn);
+    itemDiv.appendChild(actionsDiv);
 
     cartItemsContainer.appendChild(itemDiv);
   });
@@ -164,8 +227,7 @@ function renderProducts(list) {
     button.className = "add-to-cart-btn";
     button.textContent = "Add to Cart";
     button.addEventListener("click", function () {
-      cart.push(product);
-      updateCart();
+      addToCart(product);
     });
 
     card.appendChild(image);
