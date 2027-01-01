@@ -69,6 +69,7 @@ const modalCategory = document.getElementById("modal-category");
 const modalPrice = document.getElementById("modal-price");
 const modalDescription = document.getElementById("modal-description");
 const backToTopBtn = document.getElementById("back-to-top-btn");
+const darkModeBtn = document.getElementById("dark-mode-btn");
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
@@ -308,6 +309,18 @@ productModal.addEventListener("click", function (event) {
 
 backToTopBtn.addEventListener("click", function () {
   window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+if (localStorage.getItem("darkMode") === "enabled") {
+  document.body.classList.add("dark-mode");
+  darkModeBtn.textContent = "Light Mode";
+}
+
+darkModeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  darkModeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+  localStorage.setItem("darkMode", isDark ? "enabled" : "disabled");
 });
 
 function applyFilters() {

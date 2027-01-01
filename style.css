@@ -61,6 +61,27 @@ body {
   background-color: #f3a847;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dark-mode-btn {
+  padding: 6px 12px;
+  border: 1px solid #febd69;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dark-mode-btn:hover {
+  background-color: #232f3e;
+}
+
 .cart {
   font-size: 16px;
   font-weight: bold;
@@ -507,6 +528,82 @@ body {
   text-align: center;
   padding: 20px 16px;
   font-size: 14px;
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark-mode .products-section h2,
+body.dark-mode .product-name,
+body.dark-mode .cart-panel-header h2,
+body.dark-mode .cart-item-info p,
+body.dark-mode .cart-total,
+body.dark-mode .modal-content h2 {
+  color: #f0f0f0;
+}
+
+body.dark-mode .product-category,
+body.dark-mode .modal-category,
+body.dark-mode .modal-description {
+  color: #bbbbbb;
+}
+
+body.dark-mode .product-card,
+body.dark-mode .cart-panel,
+body.dark-mode .modal-content {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .product-image,
+body.dark-mode .modal-image {
+  background-color: #2c2c2c;
+  color: #aaaaaa;
+}
+
+body.dark-mode .category-btn,
+body.dark-mode .wishlist-filter-btn,
+body.dark-mode .sort-select,
+body.dark-mode .qty-btn,
+body.dark-mode #close-cart-btn,
+body.dark-mode #close-modal-btn {
+  background-color: #2c2c2c;
+  border-color: #444444;
+  color: #f0f0f0;
+}
+
+body.dark-mode .category-btn.active {
+  background-color: #febd69;
+  border-color: #febd69;
+  color: #111111;
+}
+
+body.dark-mode .wishlist-filter-btn.active {
+  background-color: #e74c3c;
+  border-color: #e74c3c;
+  color: #ffffff;
+}
+
+body.dark-mode .heart-btn {
+  background-color: #2c2c2c;
+  color: #cccccc;
+}
+
+body.dark-mode .heart-btn.saved {
+  color: #e74c3c;
+}
+
+body.dark-mode .cart-panel-header,
+body.dark-mode .cart-item,
+body.dark-mode .cart-total {
+  border-color: #333333;
+}
+
+body.dark-mode .product-price,
+body.dark-mode .cart-item-price,
+body.dark-mode .modal-price {
+  color: #ff8a65;
 }
 
 @media (max-width: 900px) {
