@@ -60,6 +60,7 @@ const modalName = document.getElementById("modal-name");
 const modalCategory = document.getElementById("modal-category");
 const modalPrice = document.getElementById("modal-price");
 const modalDescription = document.getElementById("modal-description");
+const backToTopBtn = document.getElementById("back-to-top-btn");
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 let selectedCategory = "All";
@@ -259,6 +260,10 @@ productModal.addEventListener("click", function (event) {
   if (event.target === productModal) {
     productModal.classList.remove("open");
   }
+});
+
+backToTopBtn.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 function applyFilters() {
