@@ -79,6 +79,8 @@ const modalName = document.getElementById("modal-name");
 const modalCategory = document.getElementById("modal-category");
 const modalPrice = document.getElementById("modal-price");
 const modalDescription = document.getElementById("modal-description");
+const relatedSection = document.getElementById("related-section");
+const relatedList = document.getElementById("related-list");
 const backToTopBtn = document.getElementById("back-to-top-btn");
 const darkModeBtn = document.getElementById("dark-mode-btn");
 
@@ -275,6 +277,39 @@ function openProductModal(product) {
   modalCategory.textContent = "Category: " + product.category;
   modalPrice.textContent = "$" + product.price.toFixed(2);
   modalDescription.textContent = product.description;
+
+  relatedList.innerHTML = "";
+  const relatedProducts = products.filter(function (item) {
+    return item.category === product.category && item.name !== product.name;
+  });
+
+  if (relatedProducts.length === 0) {
+    relatedSection.classList.remove("has-items");
+  } else {
+    relatedSection.classList.add("has-items");
+    relatedProducts.forEach(function (item) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "related-item";
+
+      const itemName = document.createElement("span");
+      itemName.className = "related-item-name";
+      itemName.textContent = item.name;
+
+      const itemPrice = document.createElement("span");
+      itemPrice.className = "related-item-price";
+      itemPrice.textContent = "$" + item.price.toFixed(2);
+
+      btn.appendChild(itemName);
+      btn.appendChild(itemPrice);
+      btn.addEventListener("click", function () {
+        openProductModal(item);
+      });
+
+      relatedList.appendChild(btn);
+    });
+  }
+
   productModal.classList.add("open");
   addToRecentlyViewed(product.name);
 }
