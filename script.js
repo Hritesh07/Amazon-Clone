@@ -61,6 +61,11 @@ const cartPanel = document.getElementById("cart-panel");
 const closeCartBtn = document.getElementById("close-cart-btn");
 const cartItemsContainer = document.getElementById("cart-items");
 const cartTotalElement = document.getElementById("cart-total");
+const checkoutBtn = document.getElementById("checkout-btn");
+const orderModal = document.getElementById("order-modal");
+const closeOrderBtn = document.getElementById("close-order-btn");
+const orderSummary = document.getElementById("order-summary");
+const orderTotalElement = document.getElementById("order-total");
 const productModal = document.getElementById("product-modal");
 const closeModalBtn = document.getElementById("close-modal-btn");
 const modalImage = document.getElementById("modal-image");
@@ -130,8 +135,11 @@ function updateCart() {
     emptyMessage.textContent = "Your cart is empty.";
     cartItemsContainer.appendChild(emptyMessage);
     cartTotalElement.textContent = "0.00";
+    checkoutBtn.disabled = true;
     return;
   }
+
+  checkoutBtn.disabled = false;
 
   cart.forEach(function (item, index) {
     const qty = item.quantity || 1;
@@ -295,6 +303,52 @@ cartBtn.addEventListener("click", function () {
 
 closeCartBtn.addEventListener("click", function () {
   cartPanel.classList.remove("open");
+});
+
+checkoutBtn.addEventListener("click", function () {
+  if (cart.length === 0) {
+    return;
+  }
+
+  orderSummary.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(function (item) {
+    const qty = item.quantity || 1;
+    const lineTotal = item.price * qty;
+    total += lineTotal;
+
+    const row = document.createElement("div");
+    row.className = "order-item";
+
+    const label = document.createElement("span");
+    label.textContent = item.name + " x " + qty;
+
+    const amount = document.createElement("span");
+    amount.textContent = "$" + lineTotal.toFixed(2);
+
+    row.appendChild(label);
+    row.appendChild(amount);
+    orderSummary.appendChild(row);
+  });
+
+  orderTotalElement.textContent = total.toFixed(2);
+
+  cartPanel.classList.remove("open");
+  orderModal.classList.add("open");
+
+  cart.length = 0;
+  updateCart();
+});
+
+closeOrderBtn.addEventListener("click", function () {
+  orderModal.classList.remove("open");
+});
+
+orderModal.addEventListener("click", function (event) {
+  if (event.target === orderModal) {
+    orderModal.classList.remove("open");
+  }
 });
 
 closeModalBtn.addEventListener("click", function () {

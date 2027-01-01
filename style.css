@@ -425,6 +425,29 @@ body {
   color: #111111;
 }
 
+.checkout-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  background-color: #ffa41c;
+  color: #111111;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-btn:hover {
+  background-color: #fa8900;
+}
+
+.checkout-btn:disabled {
+  background-color: #d5dbdb;
+  color: #565959;
+  cursor: not-allowed;
+}
+
 .modal {
   display: none;
   align-items: center;
@@ -452,7 +475,8 @@ body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
-#close-modal-btn {
+#close-modal-btn,
+#close-order-btn {
   display: block;
   margin-left: auto;
   margin-bottom: 12px;
@@ -462,6 +486,28 @@ body {
   background-color: #f0f2f2;
   color: #111111;
   cursor: pointer;
+}
+
+.order-summary {
+  margin: 14px 0;
+  border-top: 1px solid #d5dbdb;
+  border-bottom: 1px solid #d5dbdb;
+  padding: 10px 0;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 15px;
+  color: #111111;
+}
+
+.order-total {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111111;
 }
 
 .modal-image {
@@ -567,10 +613,25 @@ body.dark-mode .wishlist-filter-btn,
 body.dark-mode .sort-select,
 body.dark-mode .qty-btn,
 body.dark-mode #close-cart-btn,
-body.dark-mode #close-modal-btn {
+body.dark-mode #close-modal-btn,
+body.dark-mode #close-order-btn {
   background-color: #2c2c2c;
   border-color: #444444;
   color: #f0f0f0;
+}
+
+body.dark-mode .order-item,
+body.dark-mode .order-total {
+  color: #f0f0f0;
+}
+
+body.dark-mode .order-summary {
+  border-color: #333333;
+}
+
+body.dark-mode .checkout-btn:disabled {
+  background-color: #333333;
+  color: #888888;
 }
 
 body.dark-mode .category-btn.active {
