@@ -1,10 +1,46 @@
 const products = [
-  { name: "Wireless Headphones", price: 49.99, category: "Electronics", image: "Image" },
-  { name: "Smart Watch", price: 89.99, category: "Electronics", image: "Image" },
-  { name: "Bluetooth Speaker", price: 34.99, category: "Electronics", image: "Image" },
-  { name: "Running Shoes", price: 59.99, category: "Fashion", image: "Image" },
-  { name: "Coffee Maker", price: 44.99, category: "Home", image: "Image" },
-  { name: "Travel Backpack", price: 39.99, category: "Fashion", image: "Image" }
+  {
+    name: "Wireless Headphones",
+    price: 49.99,
+    category: "Electronics",
+    image: "Image",
+    description: "Comfortable over-ear headphones with clear sound and long battery life."
+  },
+  {
+    name: "Smart Watch",
+    price: 89.99,
+    category: "Electronics",
+    image: "Image",
+    description: "Track your steps, heart rate, and notifications right from your wrist."
+  },
+  {
+    name: "Bluetooth Speaker",
+    price: 34.99,
+    category: "Electronics",
+    image: "Image",
+    description: "Portable wireless speaker with rich audio for indoor or outdoor use."
+  },
+  {
+    name: "Running Shoes",
+    price: 59.99,
+    category: "Fashion",
+    image: "Image",
+    description: "Lightweight, cushioned sneakers built for everyday comfort and running."
+  },
+  {
+    name: "Coffee Maker",
+    price: 44.99,
+    category: "Home",
+    image: "Image",
+    description: "Simple drip coffee maker that brews a fresh pot in just minutes."
+  },
+  {
+    name: "Travel Backpack",
+    price: 39.99,
+    category: "Fashion",
+    image: "Image",
+    description: "Spacious everyday backpack with padded straps and multiple pockets."
+  }
 ];
 
 const productGrid = document.getElementById("product-grid");
@@ -17,6 +53,13 @@ const cartPanel = document.getElementById("cart-panel");
 const closeCartBtn = document.getElementById("close-cart-btn");
 const cartItemsContainer = document.getElementById("cart-items");
 const cartTotalElement = document.getElementById("cart-total");
+const productModal = document.getElementById("product-modal");
+const closeModalBtn = document.getElementById("close-modal-btn");
+const modalImage = document.getElementById("modal-image");
+const modalName = document.getElementById("modal-name");
+const modalCategory = document.getElementById("modal-category");
+const modalPrice = document.getElementById("modal-price");
+const modalDescription = document.getElementById("modal-description");
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
 let selectedCategory = "All";
@@ -72,6 +115,15 @@ function updateCart() {
   cartTotalElement.textContent = total.toFixed(2);
 }
 
+function openProductModal(product) {
+  modalImage.textContent = product.image;
+  modalName.textContent = product.name;
+  modalCategory.textContent = "Category: " + product.category;
+  modalPrice.textContent = "$" + product.price.toFixed(2);
+  modalDescription.textContent = product.description;
+  productModal.classList.add("open");
+}
+
 function renderProducts(list) {
   productGrid.innerHTML = "";
 
@@ -89,10 +141,16 @@ function renderProducts(list) {
     const image = document.createElement("div");
     image.className = "product-image";
     image.textContent = product.image;
+    image.addEventListener("click", function () {
+      openProductModal(product);
+    });
 
     const name = document.createElement("h3");
     name.className = "product-name";
     name.textContent = product.name;
+    name.addEventListener("click", function () {
+      openProductModal(product);
+    });
 
     const category = document.createElement("p");
     category.className = "product-category";
@@ -129,6 +187,16 @@ cartBtn.addEventListener("click", function () {
 
 closeCartBtn.addEventListener("click", function () {
   cartPanel.classList.remove("open");
+});
+
+closeModalBtn.addEventListener("click", function () {
+  productModal.classList.remove("open");
+});
+
+productModal.addEventListener("click", function (event) {
+  if (event.target === productModal) {
+    productModal.classList.remove("open");
+  }
 });
 
 function applyFilters() {
