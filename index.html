@@ -15,7 +15,7 @@
       <button type="button" id="search-btn">Search</button>
     </div>
 
-    <div class="cart">
+    <div class="cart" id="cart-btn">
       Cart <span id="cart-count">0</span>
     </div>
   </nav>
@@ -31,6 +31,17 @@
     <h2>Featured Products</h2>
     <div class="product-grid" id="product-grid"></div>
   </main>
+
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-panel-header">
+      <h2>Your Cart</h2>
+      <button type="button" id="close-cart-btn">Close</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total">
+      Total: $<span id="cart-total">0.00</span>
+    </div>
+  </aside>
 
   <script src="script.js"></script>
 </body>
