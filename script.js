@@ -3,6 +3,7 @@ const products = [
     name: "Wireless Headphones",
     price: 49.99,
     category: "Electronics",
+    rating: 4.6,
     image: "Image",
     description: "Comfortable over-ear headphones with clear sound and long battery life."
   },
@@ -10,6 +11,7 @@ const products = [
     name: "Smart Watch",
     price: 89.99,
     category: "Electronics",
+    rating: 4.3,
     image: "Image",
     description: "Track your steps, heart rate, and notifications right from your wrist."
   },
@@ -17,6 +19,7 @@ const products = [
     name: "Bluetooth Speaker",
     price: 34.99,
     category: "Electronics",
+    rating: 4.8,
     image: "Image",
     description: "Portable wireless speaker with rich audio for indoor or outdoor use."
   },
@@ -24,6 +27,7 @@ const products = [
     name: "Running Shoes",
     price: 59.99,
     category: "Fashion",
+    rating: 4.4,
     image: "Image",
     description: "Lightweight, cushioned sneakers built for everyday comfort and running."
   },
@@ -31,6 +35,7 @@ const products = [
     name: "Coffee Maker",
     price: 44.99,
     category: "Home",
+    rating: 4.2,
     image: "Image",
     description: "Simple drip coffee maker that brews a fresh pot in just minutes."
   },
@@ -38,6 +43,7 @@ const products = [
     name: "Travel Backpack",
     price: 39.99,
     category: "Fashion",
+    rating: 4.7,
     image: "Image",
     description: "Spacious everyday backpack with padded straps and multiple pockets."
   }
@@ -249,6 +255,12 @@ function renderProducts(list) {
     category.className = "product-category";
     category.textContent = product.category;
 
+    const fullStars = Math.round(product.rating);
+    const stars = "★".repeat(fullStars) + "☆".repeat(5 - fullStars);
+    const rating = document.createElement("p");
+    rating.className = "product-rating";
+    rating.textContent = stars + " " + product.rating.toFixed(1);
+
     const price = document.createElement("p");
     price.className = "product-price";
     price.textContent = "$" + product.price.toFixed(2);
@@ -264,6 +276,7 @@ function renderProducts(list) {
     card.appendChild(image);
     card.appendChild(name);
     card.appendChild(category);
+    card.appendChild(rating);
     card.appendChild(price);
     card.appendChild(button);
 

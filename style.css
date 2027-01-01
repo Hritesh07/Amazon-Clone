@@ -245,6 +245,12 @@ body {
 .product-category {
   font-size: 13px;
   color: #565959;
+  margin-bottom: 6px;
+}
+
+.product-rating {
+  font-size: 14px;
+  color: #ffa41c;
   margin-bottom: 8px;
 }
 
