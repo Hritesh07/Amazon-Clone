@@ -8,26 +8,48 @@ const products = [
 ];
 
 const productGrid = document.getElementById("product-grid");
+const searchInput = document.getElementById("search-input");
 
-products.forEach(function (product) {
-  const card = document.createElement("div");
-  card.className = "product-card";
+function renderProducts(list) {
+  productGrid.innerHTML = "";
 
-  const image = document.createElement("div");
-  image.className = "product-image";
-  image.textContent = product.image;
+  if (list.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No products found.";
+    productGrid.appendChild(message);
+    return;
+  }
 
-  const name = document.createElement("h3");
-  name.className = "product-name";
-  name.textContent = product.name;
+  list.forEach(function (product) {
+    const card = document.createElement("div");
+    card.className = "product-card";
 
-  const price = document.createElement("p");
-  price.className = "product-price";
-  price.textContent = "$" + product.price.toFixed(2);
+    const image = document.createElement("div");
+    image.className = "product-image";
+    image.textContent = product.image;
 
-  card.appendChild(image);
-  card.appendChild(name);
-  card.appendChild(price);
+    const name = document.createElement("h3");
+    name.className = "product-name";
+    name.textContent = product.name;
 
-  productGrid.appendChild(card);
+    const price = document.createElement("p");
+    price.className = "product-price";
+    price.textContent = "$" + product.price.toFixed(2);
+
+    card.appendChild(image);
+    card.appendChild(name);
+    card.appendChild(price);
+
+    productGrid.appendChild(card);
+  });
+}
+
+renderProducts(products);
+
+searchInput.addEventListener("input", function () {
+  const query = searchInput.value.toLowerCase();
+  const filtered = products.filter(function (product) {
+    return product.name.toLowerCase().includes(query);
+  });
+  renderProducts(filtered);
 });
