@@ -1,6 +1,7 @@
 const products = [
   {
     name: "Wireless Headphones",
+    oldPrice: 69.99,
     price: 49.99,
     category: "Electronics",
     rating: 4.6,
@@ -17,6 +18,7 @@ const products = [
   },
   {
     name: "Bluetooth Speaker",
+    oldPrice: 49.99,
     price: 34.99,
     category: "Electronics",
     rating: 4.8,
@@ -41,6 +43,7 @@ const products = [
   },
   {
     name: "Travel Backpack",
+    oldPrice: 54.99,
     price: 39.99,
     category: "Fashion",
     rating: 4.7,
@@ -49,6 +52,7 @@ const products = [
   }
 ];
 
+const dealsGrid = document.getElementById("deals-grid");
 const productGrid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
@@ -94,6 +98,7 @@ function toggleWishlist(productName) {
     wishlist.splice(index, 1);
   }
   updateWishlistUI();
+  renderDeals();
   applyFilters();
 }
 
@@ -232,6 +237,83 @@ function openProductModal(product) {
   productModal.classList.add("open");
 }
 
+function createProductCard(product) {
+  const card = document.createElement("div");
+  card.className = "product-card";
+
+  const isSaved = wishlist.includes(product.name);
+  const heartBtn = document.createElement("button");
+  heartBtn.type = "button";
+  heartBtn.className = isSaved ? "heart-btn saved" : "heart-btn";
+  heartBtn.textContent = isSaved ? "♥" : "♡";
+  heartBtn.addEventListener("click", function () {
+    toggleWishlist(product.name);
+  });
+
+  const image = document.createElement("div");
+  image.className = "product-image";
+  image.textContent = product.image;
+  image.addEventListener("click", function () {
+    openProductModal(product);
+  });
+
+  const name = document.createElement("h3");
+  name.className = "product-name";
+  name.textContent = product.name;
+  name.addEventListener("click", function () {
+    openProductModal(product);
+  });
+
+  const category = document.createElement("p");
+  category.className = "product-category";
+  category.textContent = product.category;
+
+  const fullStars = Math.round(product.rating);
+  const stars = "★".repeat(fullStars) + "☆".repeat(5 - fullStars);
+  const rating = document.createElement("p");
+  rating.className = "product-rating";
+  rating.textContent = stars + " " + product.rating.toFixed(1);
+
+  const price = document.createElement("p");
+  price.className = "product-price";
+  price.textContent = "$" + product.price.toFixed(2);
+
+  if (product.oldPrice) {
+    const oldPrice = document.createElement("span");
+    oldPrice.className = "old-price";
+    oldPrice.textContent = "$" + product.oldPrice.toFixed(2);
+    price.appendChild(oldPrice);
+  }
+
+  const button = document.createElement("button");
+  button.className = "add-to-cart-btn";
+  button.textContent = "Add to Cart";
+  button.addEventListener("click", function () {
+    addToCart(product);
+  });
+
+  card.appendChild(heartBtn);
+  card.appendChild(image);
+  card.appendChild(name);
+  card.appendChild(category);
+  card.appendChild(rating);
+  card.appendChild(price);
+  card.appendChild(button);
+
+  return card;
+}
+
+function renderDeals() {
+  dealsGrid.innerHTML = "";
+  const deals = products.filter(function (product) {
+    return product.oldPrice;
+  });
+
+  deals.forEach(function (product) {
+    dealsGrid.appendChild(createProductCard(product));
+  });
+}
+
 function renderProducts(list) {
   productGrid.innerHTML = "";
 
@@ -252,65 +334,11 @@ function renderProducts(list) {
   }
 
   list.forEach(function (product) {
-    const card = document.createElement("div");
-    card.className = "product-card";
-
-    const isSaved = wishlist.includes(product.name);
-    const heartBtn = document.createElement("button");
-    heartBtn.type = "button";
-    heartBtn.className = isSaved ? "heart-btn saved" : "heart-btn";
-    heartBtn.textContent = isSaved ? "♥" : "♡";
-    heartBtn.addEventListener("click", function () {
-      toggleWishlist(product.name);
-    });
-
-    const image = document.createElement("div");
-    image.className = "product-image";
-    image.textContent = product.image;
-    image.addEventListener("click", function () {
-      openProductModal(product);
-    });
-
-    const name = document.createElement("h3");
-    name.className = "product-name";
-    name.textContent = product.name;
-    name.addEventListener("click", function () {
-      openProductModal(product);
-    });
-
-    const category = document.createElement("p");
-    category.className = "product-category";
-    category.textContent = product.category;
-
-    const fullStars = Math.round(product.rating);
-    const stars = "★".repeat(fullStars) + "☆".repeat(5 - fullStars);
-    const rating = document.createElement("p");
-    rating.className = "product-rating";
-    rating.textContent = stars + " " + product.rating.toFixed(1);
-
-    const price = document.createElement("p");
-    price.className = "product-price";
-    price.textContent = "$" + product.price.toFixed(2);
-
-    const button = document.createElement("button");
-    button.className = "add-to-cart-btn";
-    button.textContent = "Add to Cart";
-    button.addEventListener("click", function () {
-      addToCart(product);
-    });
-
-    card.appendChild(heartBtn);
-    card.appendChild(image);
-    card.appendChild(name);
-    card.appendChild(category);
-    card.appendChild(rating);
-    card.appendChild(price);
-    card.appendChild(button);
-
-    productGrid.appendChild(card);
+    productGrid.appendChild(createProductCard(product));
   });
 }
 
+renderDeals();
 renderProducts(products);
 updateCart();
 updateWishlistUI();

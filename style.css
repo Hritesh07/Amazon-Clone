@@ -120,12 +120,18 @@ body {
   color: #f0f2f2;
 }
 
+.deals-section,
 .products-section {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 32px 24px 0;
 }
 
+.products-section {
+  padding-bottom: 32px;
+}
+
+.deals-section h2,
 .products-section h2 {
   font-size: 24px;
   color: #111111;
@@ -280,6 +286,14 @@ body {
   font-weight: bold;
   color: #b12704;
   margin-bottom: 12px;
+}
+
+.old-price {
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: normal;
+  color: #565959;
+  text-decoration: line-through;
 }
 
 .add-to-cart-btn {
@@ -605,6 +619,7 @@ body.dark-mode {
   color: #f0f0f0;
 }
 
+body.dark-mode .deals-section h2,
 body.dark-mode .products-section h2,
 body.dark-mode .product-name,
 body.dark-mode .cart-panel-header h2,
@@ -615,6 +630,7 @@ body.dark-mode .modal-content h2 {
 }
 
 body.dark-mode .product-category,
+body.dark-mode .old-price,
 body.dark-mode .modal-category,
 body.dark-mode .modal-description,
 body.dark-mode .empty-state {
