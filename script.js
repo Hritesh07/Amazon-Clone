@@ -47,6 +47,8 @@ const productGrid = document.getElementById("product-grid");
 const searchInput = document.getElementById("search-input");
 const categoryButtons = document.querySelectorAll(".category-btn");
 const sortSelect = document.getElementById("sort-select");
+const wishlistFilterBtn = document.getElementById("wishlist-filter-btn");
+const wishlistCountElement = document.getElementById("wishlist-count");
 const cartCountElement = document.getElementById("cart-count");
 const cartBtn = document.getElementById("cart-btn");
 const cartPanel = document.getElementById("cart-panel");
@@ -63,7 +65,25 @@ const modalDescription = document.getElementById("modal-description");
 const backToTopBtn = document.getElementById("back-to-top-btn");
 
 const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
 let selectedCategory = "All";
+let showWishlistOnly = false;
+
+function updateWishlistUI() {
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+  wishlistCountElement.textContent = wishlist.length;
+}
+
+function toggleWishlist(productName) {
+  const index = wishlist.indexOf(productName);
+  if (index === -1) {
+    wishlist.push(productName);
+  } else {
+    wishlist.splice(index, 1);
+  }
+  updateWishlistUI();
+  applyFilters();
+}
 
 function addToCart(product) {
   const existingItem = cart.find(function (item) {
@@ -202,6 +222,15 @@ function renderProducts(list) {
     const card = document.createElement("div");
     card.className = "product-card";
 
+    const isSaved = wishlist.includes(product.name);
+    const heartBtn = document.createElement("button");
+    heartBtn.type = "button";
+    heartBtn.className = isSaved ? "heart-btn saved" : "heart-btn";
+    heartBtn.textContent = isSaved ? "♥" : "♡";
+    heartBtn.addEventListener("click", function () {
+      toggleWishlist(product.name);
+    });
+
     const image = document.createElement("div");
     image.className = "product-image";
     image.textContent = product.image;
@@ -231,6 +260,7 @@ function renderProducts(list) {
       addToCart(product);
     });
 
+    card.appendChild(heartBtn);
     card.appendChild(image);
     card.appendChild(name);
     card.appendChild(category);
@@ -243,6 +273,7 @@ function renderProducts(list) {
 
 renderProducts(products);
 updateCart();
+updateWishlistUI();
 
 cartBtn.addEventListener("click", function () {
   cartPanel.classList.toggle("open");
@@ -272,7 +303,9 @@ function applyFilters() {
     const matchesCategory =
       selectedCategory === "All" || product.category === selectedCategory;
     const matchesSearch = product.name.toLowerCase().includes(query);
-    return matchesCategory && matchesSearch;
+    const matchesWishlist =
+      !showWishlistOnly || wishlist.includes(product.name);
+    return matchesCategory && matchesSearch && matchesWishlist;
   });
 
   if (sortSelect.value === "low-to-high") {
@@ -290,6 +323,12 @@ function applyFilters() {
 
 searchInput.addEventListener("input", applyFilters);
 sortSelect.addEventListener("change", applyFilters);
+
+wishlistFilterBtn.addEventListener("click", function () {
+  showWishlistOnly = !showWishlistOnly;
+  wishlistFilterBtn.classList.toggle("active", showWishlistOnly);
+  applyFilters();
+});
 
 categoryButtons.forEach(function (button) {
   button.addEventListener("click", function () {

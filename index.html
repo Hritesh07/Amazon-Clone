@@ -37,11 +37,17 @@
         <button type="button" class="category-btn" data-category="Home">Home</button>
       </div>
 
-      <select id="sort-select" class="sort-select">
-        <option value="default">Sort: Default</option>
-        <option value="low-to-high">Price: Low to High</option>
-        <option value="high-to-low">Price: High to Low</option>
-      </select>
+      <div class="right-controls">
+        <button type="button" id="wishlist-filter-btn" class="wishlist-filter-btn">
+          Wishlist (<span id="wishlist-count">0</span>)
+        </button>
+
+        <select id="sort-select" class="sort-select">
+          <option value="default">Sort: Default</option>
+          <option value="low-to-high">Price: Low to High</option>
+          <option value="high-to-low">Price: High to Low</option>
+        </select>
+      </div>
     </div>
     <div class="product-grid" id="product-grid"></div>
   </main>
